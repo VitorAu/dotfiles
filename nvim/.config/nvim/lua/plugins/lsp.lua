@@ -1,25 +1,31 @@
 local mason = require("mason")
 local mason_lsp = require("mason-lspconfig")
 
+local is_aarch64 = vim.loop.os_uname().machine == "aarch64"
+local servers = {
+  "lua_ls",
+  "vtsls",
+  "eslint",
+  "tailwindcss",
+  "jsonls",
+  "pyright",
+  "yamlls",
+  "dockerls",
+  "arduino_language_server",
+}
+
+if not is_aarch64 then
+  table.insert(servers, "clangd")
+end
+
 mason.setup({})
 mason_lsp.setup({
-  ensure_installed = {
-    "lua_ls",
-    "vtsls",
-    "eslint",
-    "tailwindcss",
-    "jsonls",
-    "clangd",
-    "pyright",
-    "yamlls",
-    "dockerls",
-    "arduino_language_server",
-  },
+  ensure_installed = servers,
   automatic_installation = true,
 })
 
 -----------------------------------------------------------------------
--- C++
+-- C / C++
 -----------------------------------------------------------------------
 vim.lsp.config("clangd", {
   cmd = { "clangd", "--background-index", "--clang-tidy" },
