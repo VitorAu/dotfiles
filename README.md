@@ -25,7 +25,7 @@ cd ~/code/dotfiles
 Create the symbolic links:
 
 ```bash
-stow -t ~ nvim foot tmux
+stow -t ~ nvim foot tmux bash
 ```
 
 ## Requirements

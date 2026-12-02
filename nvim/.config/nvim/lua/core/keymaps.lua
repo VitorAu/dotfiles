@@ -124,7 +124,8 @@ keymap({ "n", "x" }, "<C-b>", "<cmd>:NvimTreeToggle<CR>", opts, { desc = "Toggle
 ----------------------------------------------------------------------
 --- Clipboard
 ----------------------------------------------------------------------
-keymap({ "n", "x" }, "<leader>y", '"+y', { desc = "Copy text into system clipboard" })
+keymap({ "x" }, "<leader>y", '"+y', { desc = "Copy text into system clipboard" })
+keymap({ "x" }, "<leader>d", '"+d', { desc = "Copy text into system clipboard" })
 keymap({ "n", "x" }, "<leader>p", '"+p', { desc = "Pase text from system clipboard" })
 
 ----------------------------------------------------------------------
